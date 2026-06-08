@@ -53,6 +53,40 @@ galleryNext.addEventListener('click', () => showSlide(currentSlide + 1));
 
 setInterval(() => showSlide(currentSlide + 1), 5000);
 
+// ===== ENQUIRY MODAL (all Get Price List & Call buttons) =====
+const flyerEnquireModal = document.getElementById('flyerEnquireModal');
+const closeFlyerModal = document.getElementById('closeFlyerModal');
+const flyerEnquireForm = document.getElementById('flyerEnquireForm');
+
+function openEnquiryModal() {
+  flyerEnquireModal?.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEnquiryModal() {
+  flyerEnquireModal?.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.js-open-enquiry').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openEnquiryModal();
+  });
+});
+
+closeFlyerModal?.addEventListener('click', closeEnquiryModal);
+
+flyerEnquireModal?.addEventListener('click', (e) => {
+  if (e.target === flyerEnquireModal) closeEnquiryModal();
+});
+
+flyerEnquireForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  handleFormSubmit(e);
+  closeEnquiryModal();
+});
+
 // ===== LEAD FORMS =====
 const heroForm = document.getElementById('heroForm');
 const contactForm = document.getElementById('contactForm');
